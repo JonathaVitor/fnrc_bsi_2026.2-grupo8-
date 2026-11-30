@@ -1,0 +1,10 @@
+# /etc/netplan/00-installer-config.yaml — g8-pc3-vm2 (VM6)
+# Grupo 8 · rede 192.168.26.128/28 · sem gateway
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s3:
+      dhcp4: false
+      addresses:
+        - 192.168.26.134/28
