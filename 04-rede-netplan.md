@@ -75,22 +75,38 @@ Saída esperada de `ip route` (sem linha `default`):
 
 ## 4. Evidências
 
-| VM / PC | Captura | Arquivo | Status |
+| VM / PC | Captura | Arquivo | Situação |
 | :-- | :-- | :-- | :--: |
-| PC1 | Adaptador em Placa em Ponte | `imagens/pc1_virtualbox_bridge.png` | ⬜ |
-| PC2 | Adaptador em Placa em Ponte | `imagens/pc2_virtualbox_bridge.png` | ⬜ |
-| PC3 | Adaptador em Placa em Ponte | `imagens/pc3_virtualbox_bridge.png` | ⬜ |
-| PC4 | Adaptador em Placa em Ponte | `imagens/pc4_virtualbox_bridge.png` | ⬜ |
-| g8-pc1-vm1 | `ip -4 addr show enp0s3` + `ip route` | `imagens/g8-pc1-vm1_ip_addr.png` | ⬜ |
-| g8-pc1-vm2 | `ip -4 addr show enp0s3` + `ip route` | `imagens/g8-pc1-vm2_ip_addr.png` | ⬜ |
-| g8-pc2-vm1 | `ip -4 addr show enp0s3` + `ip route` | `imagens/g8-pc2-vm1_ip_addr.png` | ⬜ |
-| g8-pc2-vm2 | `ip -4 addr show enp0s3` + `ip route` | `imagens/g8-pc2-vm2_ip_addr.png` | ⬜ |
-| g8-pc3-vm1 | `ip -4 addr show enp0s3` + `ip route` | `imagens/g8-pc3-vm1_ip_addr.png` | ⬜ |
-| g8-pc3-vm2 | `ip -4 addr show enp0s3` + `ip route` | `imagens/g8-pc3-vm2_ip_addr.png` | ⬜ |
-| g8-pc4-vm1 | `ip -4 addr show enp0s3` + `ip route` | `imagens/g8-pc4-vm1_ip_addr.png` | ⬜ |
-| g8-pc4-vm2 | `ip -4 addr show enp0s3` + `ip route` | `imagens/g8-pc4-vm2_ip_addr.png` | ⬜ |
+| PC1 | Adaptador em Placa em Ponte | `imagens/pc1_virtualbox_bridge.png` | pendente |
+| PC2 | Adaptador em Placa em Ponte | `imagens/pc2_virtualbox_bridge.png` | pendente |
+| PC3 | Adaptador em Placa em Ponte | `imagens/pc3_virtualbox_bridge.png` | pendente |
+| PC4 | Adaptador em Placa em Ponte | `imagens/pc4_virtualbox_bridge.png` | pendente |
+| g8-pc1-vm1 | `ip -4 addr show enp0s3` + `ip route` | `imagens/g8-pc1-vm1_ip_addr.png` | ok |
+| g8-pc1-vm2 | `ip -4 addr show enp0s3` + `ip route` | `imagens/g8-pc1-vm2_ip_addr.png` | ok |
+| g8-pc2-vm1 | `ip -4 addr show enp0s3` + `ip route` | `imagens/g8-pc2-vm1_ip_addr.png` | pendente |
+| g8-pc2-vm2 | `ip -4 addr show enp0s3` + `ip route` | `imagens/g8-pc2-vm2_ip_addr.png` | pendente |
+| g8-pc3-vm1 | `ip -4 addr show enp0s3` + `ip route` | `imagens/g8-pc3-vm1_ip_addr.jpg` | ok |
+| g8-pc3-vm2 | `ip -4 addr show enp0s3` + `ip route` | `imagens/g8-pc3-vm2_ip_addr.jpg` | ok |
+| g8-pc4-vm1 | `ip -4 addr show enp0s3` + `ip route` | `imagens/g8-pc4-vm1_ip_addr.png` | pendente |
+| g8-pc4-vm2 | `ip -4 addr show enp0s3` + `ip route` | `imagens/g8-pc4-vm2_ip_addr.png` | pendente |
 
-<!-- ![IP da g8-pc1-vm1](imagens/g8-pc1-vm1_ip_addr.png) -->
+### Capturas
+
+**IP e rota da g8-pc1-vm1 (192.168.26.129/28)**
+
+![IP e rota da g8-pc1-vm1 (192.168.26.129/28)](imagens/g8-pc1-vm1_ip_addr.png)
+
+**IP e rota da g8-pc1-vm2 (192.168.26.130/28)**
+
+![IP e rota da g8-pc1-vm2 (192.168.26.130/28)](imagens/g8-pc1-vm2_ip_addr.png)
+
+**Netplan e IP da g8-pc3-vm1 (192.168.26.133/28)**
+
+![Netplan e IP da g8-pc3-vm1 (192.168.26.133/28)](imagens/g8-pc3-vm1_ip_addr.jpg)
+
+**Identidade (machine-id, chaves SSH, hostname), Netplan e IP da g8-pc3-vm2 (192.168.26.134/28)**
+
+![Identidade (machine-id, chaves SSH, hostname), Netplan e IP da g8-pc3-vm2 (192.168.26.134/28)](imagens/g8-pc3-vm2_ip_addr.jpg)
 
 ---
 

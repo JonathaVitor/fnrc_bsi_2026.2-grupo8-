@@ -1,30 +1,15 @@
-<div align="center">
+# Grupo 8 — Rede virtualizada com 8 VMs (FNRC 2026.2)
 
-# Projeto Final — Rede virtualizada com 8 VMs
+> Projeto Final de **Fundamentos de Redes de Computadores**, Bacharelado em Sistemas de Informação, IFAL Campus Maceió, turma **bsi-26-2**.
+> Professor: Alaelson Jatobá. Enunciado: [projeto-final/README.md](https://github.com/alaelson/fnrc_bsi_2026.2/blob/main/projeto-final/README.md).
 
-**Instituto Federal de Alagoas — IFAL · Campus Maceió**<br>
-**Bacharelado em Sistemas de Informação — turma bsi-26-2 (2026.2)**<br>
-**Disciplina:** Fundamentos de Redes de Computadores (FNRC) &nbsp;·&nbsp; **Professor:** Alaelson Jatobá (`alaelson`)<br>
-**Grupo 8** &nbsp;·&nbsp; `grupo8.bsi-26-2.maceio.lab` &nbsp;·&nbsp; `192.168.26.128/28`
-
-</div>
+**Sub-rede:** `192.168.26.128/28` · **Domínio:** `grupo8.bsi-26-2.maceio.lab` · **Máquinas:** 8 VMs Ubuntu Server em 4 PCs
 
 ---
 
-## 1. Identificação
+## 1. Equipe
 
-| Campo | Informação |
-| :-- | :-- |
-| Instituição | Instituto Federal de Alagoas — IFAL, Campus Maceió |
-| Curso / turma | Bacharelado em Sistemas de Informação — bsi-26-2 (2026.2) |
-| Disciplina | Fundamentos de Redes de Computadores (FNRC) |
-| Professor | Alaelson Jatobá |
-| Grupo | **8** |
-| Sub-rede | `192.168.26.128/28` |
-| Domínio | `grupo8.bsi-26-2.maceio.lab` |
-| Repositório da disciplina | <https://github.com/alaelson/fnrc_bsi_2026.2> |
-
-### 👥 Integrantes
+### Integrantes
 
 | Integrante | Usuário nas VMs | GitHub | PC / VMs que configurou |
 | :-- | :-- | :-- | :-- |
@@ -78,7 +63,7 @@ Configurações feitas em **todas** as VMs:
 
 ---
 
-## 4. 📂 Documentação
+## 4. Documentação
 
 Os arquivos seguem a ordem da implementação:
 
@@ -114,7 +99,7 @@ As capturas de tela de evidência ficam na pasta [imagens/](imagens/).
 
 ---
 
-## 5. 🗂️ Estrutura do repositório
+## 5. Estrutura do repositório
 
 ```text
 fnrc-2026.2-bsi-pf-grupo8/
@@ -149,7 +134,7 @@ fnrc-2026.2-bsi-pf-grupo8/
 
 ---
 
-## 6. 🛠️ Ambiente utilizado
+## 6. Ambiente utilizado
 
 - **Hipervisor:** VirtualBox, com Extension Pack.
 - **Sistema das VMs:** Ubuntu Server 22.04.5 LTS (64-bit).
@@ -158,25 +143,17 @@ fnrc-2026.2-bsi-pf-grupo8/
 
 ---
 
-## 7. 📅 Entregas
+## 7. Entregas
 
 - [ ] **Etapa 1 — Planejamento:** repositório criado, professor (`alaelson`) adicionado como colaborador e [01-planejamento.md](01-planejamento.md) publicado.
 - [ ] **Etapa 2 — Implementação e apresentação:** 8 VMs funcionando, documentação completa, saídas do script de validação e apresentação com `ping` e `ssh` entre VMs de PCs diferentes.
 
 ---
 
-## 8. 📖 Referências
+## 8. Referências
 
 1. Repositório da disciplina: <https://github.com/alaelson/fnrc_bsi_2026.2>
 2. CANONICAL. **Configuring networks**. Ubuntu Server documentation. <https://ubuntu.com/server/docs/configuring-networks>
 3. NETPLAN. **Netplan reference**. <https://netplan.readthedocs.io/en/latest/reference/>
 4. KUROSE, James F.; ROSS, Keith W. **Redes de Computadores e a Internet**. 8. ed. Pearson, 2022.
 5. LINUX MAN-PAGES PROJECT. **hosts(5)**. <https://man7.org/linux/man-pages/man5/hosts.5.html>
-
----
-
-<div align="center">
-
-Projeto Final · FNRC · Turma bsi-26-2 · 2026.2 · **Grupo 8**
-
-</div>

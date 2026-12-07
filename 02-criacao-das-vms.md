@@ -6,24 +6,27 @@ Baseado no [Roteiro 01](https://github.com/alaelson/fnrc_bsi_2026.2/blob/main/ma
 
 ## 1. Hardware de cada VM
 
-| Recurso | Configuração |
-| :-- | :-- |
-| Sistema operacional | Ubuntu Server 22.04.5 LTS (64-bit) — [ubuntu-22.04.5-live-server-amd64.iso](https://releases.ubuntu.com/jammy/ubuntu-22.04.5-live-server-amd64.iso) |
-| CPU | 1 vCPU |
-| Memória RAM | 1536 MB (1,5 GB) na instalação → **512 MB** depois da primeira atualização |
-| Disco | 32 GB, VDI, alocação dinâmica |
-| Particionamento (LVM) | `/` 29 GB · `/boot` 1 GB · `swap` 2 GB |
-| Adaptador 1 (`enp0s3`) | NAT durante a instalação → **Placa em Ponte** depois ([04-rede-netplan.md](04-rede-netplan.md)) |
-| Hipervisor | VirtualBox com Extension Pack |
+As 8 VMs foram criadas com os mesmos parâmetros, definidos pelo professor:
 
-### Distribuição das VMs por PC
+- **Sistema:** Ubuntu Server 22.04.5 LTS, 64-bit ([ubuntu-22.04.5-live-server-amd64.iso](https://releases.ubuntu.com/jammy/ubuntu-22.04.5-live-server-amd64.iso)).
+- **Processamento:** 1 CPU virtual.
+- **Memória:** 1536 MB para instalar; depois da primeira atualização, reduzida para **512 MB**, o que permite rodar as 2 VMs do PC ao mesmo tempo.
+- **Disco:** 32 GB, formato VDI, alocação dinâmica, particionado com LVM (`/` 29 GB, `/boot` 1 GB, `swap` 2 GB).
+- **Rede (`enp0s3`):** NAT enquanto a VM precisa de internet; depois, **Placa em Ponte** ([04-rede-netplan.md](04-rede-netplan.md)).
+- **Hipervisor:** VirtualBox com Extension Pack.
 
-| PC | Responsável | VM 1 | VM 2 |
-| :-- | :-- | :-- | :-- |
-| PC1 | Tiago Batista | `g8-pc1-vm1` — 192.168.26.129 | `g8-pc1-vm2` — 192.168.26.130 |
-| PC2 | Jonatha Lira | `g8-pc2-vm1` — 192.168.26.131 | `g8-pc2-vm2` — 192.168.26.132 |
-| PC3 | Kelven Terto | `g8-pc3-vm1` — 192.168.26.133 | `g8-pc3-vm2` — 192.168.26.134 |
-| PC4 | Emily Souza | `g8-pc4-vm1` — 192.168.26.135 | `g8-pc4-vm2` — 192.168.26.136 |
+### Quem cuidou de cada VM
+
+| VM | Hostname | IP | PC | Responsável |
+| :--: | :-- | :-- | :--: | :-- |
+| VM1 | `g8-pc1-vm1` | 192.168.26.129 | PC1 | Tiago |
+| VM2 | `g8-pc1-vm2` | 192.168.26.130 | PC1 | Tiago |
+| VM3 | `g8-pc2-vm1` | 192.168.26.131 | PC2 | Jonatha |
+| VM4 | `g8-pc2-vm2` | 192.168.26.132 | PC2 | Jonatha |
+| VM5 | `g8-pc3-vm1` | 192.168.26.133 | PC3 | Kelven |
+| VM6 | `g8-pc3-vm2` | 192.168.26.134 | PC3 | Kelven |
+| VM7 | `g8-pc4-vm1` | 192.168.26.135 | PC4 | Emily |
+| VM8 | `g8-pc4-vm2` | 192.168.26.136 | PC4 | Emily |
 
 ---
 
@@ -74,7 +77,7 @@ Para não instalar o Ubuntu 8 vezes, o grupo pode preparar **uma VM base** (já 
 2. No host: compactar o disco (`VBoxManage modifymedium disk <arquivo>.vdi --compact`) e exportar o `.ova`.
 3. Em cada PC: importar o `.ova` como VM1 e criar a VM2 como **clone vinculado**.
 
-> ⚠️ **Ao importar/clonar, gere novos endereços MAC para todas as placas.** Duas VMs com o mesmo MAC no mesmo switch não se comunicam corretamente.
+> **Atenção:** ao importar/clonar, gere novos endereços MAC para todas as placas. Duas VMs com o mesmo MAC no mesmo switch não se comunicam corretamente.
 
 Depois de clonar, dê identidade própria a cada VM:
 
@@ -95,18 +98,24 @@ O hostname é ajustado em [05-hostname-e-hosts.md](05-hostname-e-hosts.md).
 
 ## 5. Evidências
 
-Cada integrante adiciona as capturas das suas VMs na pasta [imagens/](imagens/) e substitui o ⬜ por ✅.
+Cada integrante adiciona as capturas das suas VMs na pasta [imagens/](imagens/) e troca `pendente` por `ok` na coluna Situação.
 
-| PC | Captura | Arquivo | Status |
+| PC | Captura | Arquivo | Situação |
 | :-- | :-- | :-- | :--: |
-| PC1 | VMs criadas no VirtualBox (hardware) | `imagens/pc1_virtualbox_vms.png` | ⬜ |
-| PC2 | VMs criadas no VirtualBox (hardware) | `imagens/pc2_virtualbox_vms.png` | ⬜ |
-| PC3 | VMs criadas no VirtualBox (hardware) | `imagens/pc3_virtualbox_vms.png` | ⬜ |
-| PC4 | VMs criadas no VirtualBox (hardware) | `imagens/pc4_virtualbox_vms.png` | ⬜ |
+| PC1 | VMs criadas no VirtualBox (hardware) | `imagens/pc1_virtualbox_vms.png` | pendente |
+| PC2 | VMs criadas no VirtualBox (hardware) | `imagens/pc2_virtualbox_vms.png` | pendente |
+| PC3 | VMs criadas no VirtualBox (hardware) | `imagens/pc3_virtualbox_vm1.png`, `imagens/pc3_virtualbox_vm2.png` | ok |
+| PC4 | VMs criadas no VirtualBox (hardware) | `imagens/pc4_virtualbox_vms.png` | pendente |
 
-<!-- Exemplo de inclusão de imagem:
-![VMs do PC1 no VirtualBox](imagens/pc1_virtualbox_vms.png)
--->
+### Capturas
+
+**PC3 — g8-pc3-vm1 (base do clone vinculado) no VirtualBox**
+
+![PC3 — g8-pc3-vm1 (base do clone vinculado) no VirtualBox](imagens/pc3_virtualbox_vm1.png)
+
+**PC3 — g8-pc3-vm2 (clone vinculado) no VirtualBox**
+
+![PC3 — g8-pc3-vm2 (clone vinculado) no VirtualBox](imagens/pc3_virtualbox_vm2.png)
 
 ---
 

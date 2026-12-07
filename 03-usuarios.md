@@ -53,18 +53,26 @@ emily.souza:x:1004:1004::/home/emily.souza:/bin/bash
 
 ## 4. Evidências
 
-| VM | Captura | Arquivo | Status |
+| VM | Captura | Arquivo | Situação |
 | :-- | :-- | :-- | :--: |
-| g8-pc1-vm1 | `getent passwd` + `ls -l /home` | `imagens/g8-pc1-vm1_usuarios.png` | ⬜ |
-| g8-pc1-vm2 | `getent passwd` + `ls -l /home` | `imagens/g8-pc1-vm2_usuarios.png` | ⬜ |
-| g8-pc2-vm1 | `getent passwd` + `ls -l /home` | `imagens/g8-pc2-vm1_usuarios.png` | ⬜ |
-| g8-pc2-vm2 | `getent passwd` + `ls -l /home` | `imagens/g8-pc2-vm2_usuarios.png` | ⬜ |
-| g8-pc3-vm1 | `getent passwd` + `ls -l /home` | `imagens/g8-pc3-vm1_usuarios.png` | ⬜ |
-| g8-pc3-vm2 | `getent passwd` + `ls -l /home` | `imagens/g8-pc3-vm2_usuarios.png` | ⬜ |
-| g8-pc4-vm1 | `getent passwd` + `ls -l /home` | `imagens/g8-pc4-vm1_usuarios.png` | ⬜ |
-| g8-pc4-vm2 | `getent passwd` + `ls -l /home` | `imagens/g8-pc4-vm2_usuarios.png` | ⬜ |
+| g8-pc1-vm1 | `getent passwd` + `ls -l /home` | `imagens/g8-pc1-vm1_usuarios.png` | ok |
+| g8-pc1-vm2 | `getent passwd` + `ls -l /home` | `imagens/g8-pc1-vm2_usuarios.png` | ok |
+| g8-pc2-vm1 | `getent passwd` + `ls -l /home` | `imagens/g8-pc2-vm1_usuarios.png` | pendente |
+| g8-pc2-vm2 | `getent passwd` + `ls -l /home` | `imagens/g8-pc2-vm2_usuarios.png` | pendente |
+| g8-pc3-vm1 | `getent passwd` + `ls -l /home` | `imagens/g8-pc3-vm1_usuarios.png` | pendente |
+| g8-pc3-vm2 | `getent passwd` + `ls -l /home` | `imagens/g8-pc3-vm2_usuarios.png` | pendente |
+| g8-pc4-vm1 | `getent passwd` + `ls -l /home` | `imagens/g8-pc4-vm1_usuarios.png` | pendente |
+| g8-pc4-vm2 | `getent passwd` + `ls -l /home` | `imagens/g8-pc4-vm2_usuarios.png` | pendente |
 
-<!-- ![Usuários na g8-pc1-vm1](imagens/g8-pc1-vm1_usuarios.png) -->
+### Capturas
+
+**Usuários na g8-pc1-vm1**
+
+![Usuários na g8-pc1-vm1](imagens/g8-pc1-vm1_usuarios.png)
+
+**Usuários na g8-pc1-vm2**
+
+![Usuários na g8-pc1-vm2](imagens/g8-pc1-vm2_usuarios.png)
 
 ---
 

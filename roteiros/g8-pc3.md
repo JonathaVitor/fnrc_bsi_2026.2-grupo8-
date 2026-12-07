@@ -1,80 +1,82 @@
-<div align="center">
+# Roteiro do PC3 — Kelven
 
-# Roteiro PC3 — Kelven
+**Responsável:** Kelven Eduardo Terto dos Santos (`kelven.terto`) · **VMs:** `g8-pc3-vm1` (192.168.26.133) e `g8-pc3-vm2` (192.168.26.134) · **Fala sobre:** hostname, FQDN e /etc/hosts
 
-**IFAL · BSI · bsi-26-2 (2026.2)** · **Fundamentos de Redes de Computadores** · Professor Alaelson Jatobá<br>
-**Grupo 8** · `grupo8.bsi-26-2.maceio.lab` · `192.168.26.128/28`
+Volta para o [roteiro geral](../roteiro-apresentacao.md).
 
-</div>
+---
 
-| Integrante | Usuário | VM1 | VM2 |
-| :-- | :-- | :-- | :-- |
-| Kelven Eduardo Terto dos Santos | `kelven.terto` | `g8-pc3-vm1` — `192.168.26.133` | `g8-pc3-vm2` — `192.168.26.134` |
+## 1. Checklist antes da aula
 
-## 1. Preparação (antes da apresentação)
+- [ ] VM base importada; VM2 criada como clone vinculado **com novos MACs**.
+- [ ] VMs nomeadas `g8-pc3-vm1` e `g8-pc3-vm2` no VirtualBox, 512 MB de RAM.
+- [ ] Adaptador 1 em **Placa em Ponte**, na placa cabeada do PC.
+- [ ] Netplan conferido: [g8-pc3-vm1.yaml](../configs/netplan/g8-pc3-vm1.yaml) e [g8-pc3-vm2.yaml](../configs/netplan/g8-pc3-vm2.yaml).
+- [ ] Hostname com o FQDN e `/etc/hosts` igual ao [configs/hosts](../configs/hosts).
+- [ ] `validacao-pf.sh` executado nas duas VMs, sem `FALHOU`.
 
-1. Importar o `.ova` da VM base no VirtualBox e criar a VM2 como clone vinculado (**gerar novos MACs**).
-2. Nomear as VMs `g8-pc3-vm1` e `g8-pc3-vm2`; Adaptador 1 em **Placa em Ponte** na placa cabeada do PC.
-3. Ligar as duas VMs e, em cada uma, ajustar o Netplan com o arquivo correspondente:
-
-| VM | Arquivo de referência | Endereço |
-| :-- | :-- | :-- |
-| VM1 | [g8-pc3-vm1.yaml](../configs/netplan/g8-pc3-vm1.yaml) | `192.168.26.133/28` |
-| VM2 | [g8-pc3-vm2.yaml](../configs/netplan/g8-pc3-vm2.yaml) | `192.168.26.134/28` |
+Comandos de ajuste, se algo estiver diferente:
 
 ```bash
-sudo nano /etc/netplan/00-installer-config.yaml   # use o nome listado em ls /etc/netplan/
-sudo netplan apply
-ip -4 addr show enp0s3
+sudo nano /etc/netplan/00-installer-config.yaml && sudo netplan apply
+sudo hostnamectl set-hostname g8-pc3-vm1.grupo8.bsi-26-2.maceio.lab   # na VM1
+sudo hostnamectl set-hostname g8-pc3-vm2.grupo8.bsi-26-2.maceio.lab   # na VM2
+sudo nano /etc/hosts
 ```
 
-4. Hostname:
+---
+
+## 2. Sequência da demonstração
+
+### Passo 1 · VM2 — Ping para `g8-pc1-vm1` (PC1) pelas três formas de endereço
 
 ```bash
-# VM1
-sudo hostnamectl set-hostname g8-pc3-vm1.grupo8.bsi-26-2.maceio.lab
-# VM2
-sudo hostnamectl set-hostname g8-pc3-vm2.grupo8.bsi-26-2.maceio.lab
+ping -c 3 192.168.26.129
+ping -c 3 g8-pc1-vm1
+ping -c 3 g8-pc1-vm1.grupo8.bsi-26-2.maceio.lab
 ```
 
-5. `/etc/hosts`: linha `127.0.1.1` com o nome da própria VM e o bloco de [configs/hosts](../configs/hosts).
+**O que deve aparecer:** 3 respostas em cada ping, 0% de perda; o nome aparece resolvido para o IP.
 
-6. Rodar a validação em cada VM e guardar a saída:
-
-```bash
-sudo bash validacao-pf.sh | tee validacao-$(hostname -s).txt
-```
-
-## 2. Demonstração
-
-### Etapa 1 — VM1 (`g8-pc3-vm1`): ping por IP para g8-pc4-vm2
+### Passo 2 · VM1 — Resolver e acessar `g8-pc2-vm2` (PC2) por SSH, usando o apelido
 
 ```bash
-ping -c 4 192.168.26.136
-```
-
-### Etapa 2 — VM1 (`g8-pc3-vm1`): ssh por IP para g8-pc1-vm1 com `kelven.terto`
-
-```bash
-ssh kelven.terto@192.168.26.129
+getent hosts g8-pc2-vm2
+ssh kelven.terto@g8-pc2-vm2
 hostname
 w
 exit
 ```
 
-### Etapa 3 — VM2 (`g8-pc3-vm2`): ping por FQDN para g8-pc2-vm2
+**O que deve aparecer:** `hostname` mostra `g8-pc2-vm2.grupo8.bsi-26-2.maceio.lab`; `w` mostra a sessão vinda de 192.168.26.133.
+
+### Passo 3 · VM2 — Acessar `g8-pc4-vm1` (PC4) por SSH, usando o FQDN
 
 ```bash
-ping -c 4 g8-pc2-vm2.grupo8.bsi-26-2.maceio.lab
-```
-
-### Etapa 4 — VM2 (`g8-pc3-vm2`): ssh por FQDN para g8-pc4-vm1 com `emily.souza`
-
-```bash
-ssh emily.souza@g8-pc4-vm1.grupo8.bsi-26-2.maceio.lab
+ssh kelven.terto@g8-pc4-vm1.grupo8.bsi-26-2.maceio.lab
 hostname
 w
 exit
 ```
 
-Voltar ao [roteiro geral](../roteiro-apresentacao.md).
+**O que deve aparecer:** `hostname` mostra `g8-pc4-vm1.grupo8.bsi-26-2.maceio.lab`; `w` mostra a sessão vinda de 192.168.26.134.
+
+### Passo 4 · VM1 — Mostrar o resumo do script de validação
+
+```bash
+sudo bash validacao-pf.sh | tail -n 7
+```
+
+**O que deve aparecer:** `Falhou: 0` e `Resultado: VM configurada corretamente`.
+
+---
+
+## 3. Se algo der errado
+
+| Sintoma | Verificar |
+| :-- | :-- |
+| `Destination Host Unreachable` | `ip -4 addr show enp0s3` e se o adaptador está em Placa em Ponte |
+| Ping por IP funciona, por nome não | `getent hosts <nome>` e as linhas do `/etc/hosts` |
+| SSH recusa a conexão | `systemctl status ssh` na VM de destino |
+| `REMOTE HOST IDENTIFICATION HAS CHANGED` | `ssh-keygen -R <nome-ou-ip>` e conectar de novo |
+| As duas VMs do PC não se enxergam | MACs repetidos: gerar novos MACs no VirtualBox |

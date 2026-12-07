@@ -27,7 +27,7 @@ for n in g8-pc1-vm1 g8-pc1-vm2 g8-pc2-vm1 g8-pc2-vm2 g8-pc3-vm1 g8-pc3-vm2 g8-pc
 done
 ```
 
-### 1.1 Matriz de conectividade (✅ = 0% de perda nos três testes: IP, apelido e FQDN)
+### 1.1 Matriz de conectividade (marcar `ok` quando os três testes — IP, apelido e FQDN — tiverem 0% de perda)
 
 | Origem ↓ / Destino → | pc1-vm1 | pc1-vm2 | pc2-vm1 | pc2-vm2 | pc3-vm1 | pc3-vm2 | pc4-vm1 | pc4-vm2 |
 | :-- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
@@ -68,22 +68,22 @@ PING g8-pc2-vm1.grupo8.bsi-26-2.maceio.lab (192.168.26.131) 56(84) bytes of data
 Cada integrante acessa, com o **próprio usuário**, uma VM de **outro PC**:
 
 ```bash
-ssh tiago.batista@g8-pc3-vm2
+ssh tiago.batista@g8-pc4-vm2
 hostname     # já dentro da sessão remota
 w            # mostra a sessão aberta e o IP de origem
 exit
 ```
 
-| Origem | Destino | Método | Usuário | Resultado |
+| Origem | Destino | Forma | Usuário | Resultado |
 | :-- | :-- | :-- | :-- | :-- |
-| g8-pc1-vm1 | g8-pc3-vm1 (`192.168.26.133`) | IP | `tiago.batista` | — |
-| g8-pc1-vm2 | g8-pc2-vm1.grupo8.bsi-26-2.maceio.lab | FQDN | `jonatha.lira` | — |
-| g8-pc2-vm1 | g8-pc4-vm1 (`192.168.26.135`) | IP | `jonatha.lira` | — |
-| g8-pc2-vm2 | g8-pc3-vm1.grupo8.bsi-26-2.maceio.lab | FQDN | `kelven.terto` | — |
-| g8-pc3-vm1 | g8-pc1-vm1 (`192.168.26.129`) | IP | `kelven.terto` | — |
-| g8-pc3-vm2 | g8-pc4-vm1.grupo8.bsi-26-2.maceio.lab | FQDN | `emily.souza` | — |
-| g8-pc4-vm1 | g8-pc2-vm1 (`192.168.26.131`) | IP | `emily.souza` | — |
-| g8-pc4-vm2 | g8-pc1-vm1.grupo8.bsi-26-2.maceio.lab | FQDN | `tiago.batista` | — |
+| g8-pc1-vm1 | g8-pc4-vm2 | apelido | `tiago.batista` | — |
+| g8-pc1-vm2 | g8-pc2-vm1.grupo8.bsi-26-2.maceio.lab | FQDN | `tiago.batista` | — |
+| g8-pc2-vm1 | g8-pc1-vm2 | apelido | `jonatha.lira` | — |
+| g8-pc2-vm2 | g8-pc3-vm1.grupo8.bsi-26-2.maceio.lab | FQDN | `jonatha.lira` | — |
+| g8-pc3-vm1 | g8-pc2-vm2 | apelido | `kelven.terto` | — |
+| g8-pc3-vm2 | g8-pc4-vm1.grupo8.bsi-26-2.maceio.lab | FQDN | `kelven.terto` | — |
+| g8-pc4-vm1 | g8-pc3-vm2 | apelido | `emily.souza` | — |
+| g8-pc4-vm2 | g8-pc1-vm1.grupo8.bsi-26-2.maceio.lab | FQDN | `emily.souza` | — |
 
 > Na primeira conexão o SSH pergunta se confia na chave do servidor: responda `yes`.
 
@@ -139,22 +139,29 @@ Para tirar o `.txt` da VM (sem internet), copie-o por `scp` para uma VM/PC com a
 
 ## 5. Evidências (capturas)
 
-| VM | Captura | Arquivo | Status |
+| VM | Captura | Arquivo | Situação |
 | :-- | :-- | :-- | :--: |
-| g8-pc1-vm1 | ping para as outras 7 | `imagens/g8-pc1-vm1_ping.png` | ⬜ |
-| g8-pc1-vm2 | ping para as outras 7 | `imagens/g8-pc1-vm2_ping.png` | ⬜ |
-| g8-pc2-vm1 | ping para as outras 7 | `imagens/g8-pc2-vm1_ping.png` | ⬜ |
-| g8-pc2-vm2 | ping para as outras 7 | `imagens/g8-pc2-vm2_ping.png` | ⬜ |
-| g8-pc3-vm1 | ping para as outras 7 | `imagens/g8-pc3-vm1_ping.png` | ⬜ |
-| g8-pc3-vm2 | ping para as outras 7 | `imagens/g8-pc3-vm2_ping.png` | ⬜ |
-| g8-pc4-vm1 | ping para as outras 7 | `imagens/g8-pc4-vm1_ping.png` | ⬜ |
-| g8-pc4-vm2 | ping para as outras 7 | `imagens/g8-pc4-vm2_ping.png` | ⬜ |
-| g8-pc1-vm1 | SSH + `hostname` + `w` | `imagens/g8-pc1-vm1_ssh.png` | ⬜ |
-| g8-pc2-vm1 | SSH + `hostname` + `w` | `imagens/g8-pc2-vm1_ssh.png` | ⬜ |
-| g8-pc3-vm1 | SSH + `hostname` + `w` | `imagens/g8-pc3-vm1_ssh.png` | ⬜ |
-| g8-pc4-vm1 | SSH + `hostname` + `w` | `imagens/g8-pc4-vm1_ssh.png` | ⬜ |
+| g8-pc1-vm1 | ping para as outras 7 | `imagens/g8-pc1-vm1_ping.png` | pendente |
+| g8-pc1-vm2 | ping para as outras 7 | `imagens/g8-pc1-vm2_ping.png` | pendente |
+| g8-pc2-vm1 | ping para as outras 7 | `imagens/g8-pc2-vm1_ping.png` | pendente |
+| g8-pc2-vm2 | ping para as outras 7 | `imagens/g8-pc2-vm2_ping.png` | pendente |
+| g8-pc3-vm1 | ping para as outras 7 | `imagens/g8-pc3-vm1_ping.png` | pendente |
+| g8-pc3-vm2 | ping para as outras 7 | `imagens/g8-pc3-vm2_ping.png` | pendente |
+| g8-pc4-vm1 | ping para as outras 7 | `imagens/g8-pc4-vm1_ping.png` | pendente |
+| g8-pc4-vm2 | ping para as outras 7 | `imagens/g8-pc4-vm2_ping.png` | pendente |
+| g8-pc1-vm1 | SSH + `hostname` + `w` | `imagens/g8-pc1-vm1_ssh.png` | pendente |
+| g8-pc2-vm1 | SSH + `hostname` + `w` | `imagens/g8-pc2-vm1_ssh.png` | pendente |
+| g8-pc3-vm1 | SSH + `hostname` + `w` | `imagens/g8-pc3-vm1_ssh.png` | pendente |
+| g8-pc4-vm1 | SSH + `hostname` + `w` | `imagens/g8-pc4-vm1_ssh.png` | pendente |
+| g8-pc3-vm1 | Teste preliminar: ping e SSH para a g8-pc3-vm2 (mesmo PC) | `imagens/g8-pc3-vm1_ping_ssh_local.jpg` | ok |
 
-<!-- ![Ping da g8-pc1-vm1 para as outras VMs](imagens/g8-pc1-vm1_ping.png) -->
+### Capturas
+
+**Teste preliminar no PC3: ping por apelido e SSH da g8-pc3-vm1 para a g8-pc3-vm2**
+
+![Teste preliminar no PC3: ping por apelido e SSH da g8-pc3-vm1 para a g8-pc3-vm2](imagens/g8-pc3-vm1_ping_ssh_local.jpg)
+
+> Este teste foi feito entre as duas VMs do mesmo PC, antes da montagem no laboratório. Os testes exigidos pelo enunciado (entre PCs diferentes, com o usuário de cada integrante) estão na seção 2.
 
 ---
 

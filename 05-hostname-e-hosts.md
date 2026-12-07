@@ -83,18 +83,34 @@ Saída esperada:
 
 ## 4. Evidências
 
-| VM | Captura | Arquivo | Status |
+| VM | Captura | Arquivo | Situação |
 | :-- | :-- | :-- | :--: |
-| g8-pc1-vm1 | `hostname` + `cat /etc/hosts` | `imagens/g8-pc1-vm1_hosts.png` | ⬜ |
-| g8-pc1-vm2 | `hostname` + `cat /etc/hosts` | `imagens/g8-pc1-vm2_hosts.png` | ⬜ |
-| g8-pc2-vm1 | `hostname` + `cat /etc/hosts` | `imagens/g8-pc2-vm1_hosts.png` | ⬜ |
-| g8-pc2-vm2 | `hostname` + `cat /etc/hosts` | `imagens/g8-pc2-vm2_hosts.png` | ⬜ |
-| g8-pc3-vm1 | `hostname` + `cat /etc/hosts` | `imagens/g8-pc3-vm1_hosts.png` | ⬜ |
-| g8-pc3-vm2 | `hostname` + `cat /etc/hosts` | `imagens/g8-pc3-vm2_hosts.png` | ⬜ |
-| g8-pc4-vm1 | `hostname` + `cat /etc/hosts` | `imagens/g8-pc4-vm1_hosts.png` | ⬜ |
-| g8-pc4-vm2 | `hostname` + `cat /etc/hosts` | `imagens/g8-pc4-vm2_hosts.png` | ⬜ |
+| g8-pc1-vm1 | `hostname` + `cat /etc/hosts` | `imagens/g8-pc1-vm1_hosts.png` | ok |
+| g8-pc1-vm2 | `hostname` + `cat /etc/hosts` | `imagens/g8-pc1-vm2_hosts.png` | ok |
+| g8-pc2-vm1 | `hostname` + `cat /etc/hosts` | `imagens/g8-pc2-vm1_hosts.png` | pendente |
+| g8-pc2-vm2 | `hostname` + `cat /etc/hosts` | `imagens/g8-pc2-vm2_hosts.png` | pendente |
+| g8-pc3-vm1 | `hostname` + `cat /etc/hosts` | `imagens/g8-pc3-vm1_hosts.jpg` | ok |
+| g8-pc3-vm2 | `hostname` + `cat /etc/hosts` | `imagens/g8-pc3-vm2_hosts.jpg` | ok |
+| g8-pc4-vm1 | `hostname` + `cat /etc/hosts` | `imagens/g8-pc4-vm1_hosts.png` | pendente |
+| g8-pc4-vm2 | `hostname` + `cat /etc/hosts` | `imagens/g8-pc4-vm2_hosts.png` | pendente |
 
-<!-- ![Hostname e /etc/hosts da g8-pc1-vm1](imagens/g8-pc1-vm1_hosts.png) -->
+### Capturas
+
+**Hostname e /etc/hosts da g8-pc1-vm1**
+
+![Hostname e /etc/hosts da g8-pc1-vm1](imagens/g8-pc1-vm1_hosts.png)
+
+**Hostname e /etc/hosts da g8-pc1-vm2**
+
+![Hostname e /etc/hosts da g8-pc1-vm2](imagens/g8-pc1-vm2_hosts.png)
+
+**Ajuste e conferência do /etc/hosts da g8-pc3-vm1**
+
+![Ajuste e conferência do /etc/hosts da g8-pc3-vm1](imagens/g8-pc3-vm1_hosts.jpg)
+
+**/etc/hosts da g8-pc3-vm2**
+
+![/etc/hosts da g8-pc3-vm2](imagens/g8-pc3-vm2_hosts.jpg)
 
 ---
 
