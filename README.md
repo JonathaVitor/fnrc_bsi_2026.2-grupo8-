@@ -13,9 +13,9 @@
 
 | Integrante | Usuário nas VMs | GitHub | PC / VMs que configurou |
 | :-- | :-- | :-- | :-- |
-| Tiago Batista Correia Costa Filho | `tiago.batista` | `@usuario` | PC1 (`g8-pc1-vm1`, `g8-pc1-vm2`) |
+| Tiago Batista Correia Costa Filho | `tiago.batista` | `@tiago1984df` | PC1 (`g8-pc1-vm1`, `g8-pc1-vm2`) |
 | Jonatha Vitor Lira Santana | `jonatha.lira` | `@JonathaVitor` | PC2 (`g8-pc2-vm1`, `g8-pc2-vm2`) |
-| Kelven Eduardo Terto dos Santos | `kelven.terto` | `@usuario` | PC3 (`g8-pc3-vm1`, `g8-pc3-vm2`) |
+| Kelven Eduardo Terto dos Santos | `kelven.terto` | `@Kel3214` | PC3 (`g8-pc3-vm1`, `g8-pc3-vm2`) |
 | Emily Cecília Souza da Silva | `emily.souza` | `@usuario` | PC4 (`g8-pc4-vm1`, `g8-pc4-vm2`) |
 
 > Os usuários seguem o padrão `nome.sobrenome` (primeiro nome + primeiro sobrenome), em minúsculas, sem acentos e sem espaços.

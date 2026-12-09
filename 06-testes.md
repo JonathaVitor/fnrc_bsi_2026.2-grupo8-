@@ -5,6 +5,12 @@ Baseado no [Roteiro 04](https://github.com/alaelson/fnrc_bsi_2026.2/blob/main/ma
 Todos os testes são executados depois das etapas [02](02-criacao-das-vms.md) a [05](05-hostname-e-hosts.md), com as 8 VMs ligadas em Placa em Ponte.
 
 > **Como preencher:** cada integrante roda os testes nas VMs do seu PC, cola as saídas nas tabelas abaixo (troque `—` pelo valor obtido) e salva as capturas em [imagens/](imagens/).
+>
+> Atalho: o script [scripts/coletar-evidencias.sh](scripts/coletar-evidencias.sh) roda numa VM todos os pings (IP, apelido e FQDN), testa a porta 22 nas outras 7 VMs e executa o `validacao-pf.sh`, gerando a saída já no formato destas tabelas:
+>
+> ```bash
+> sudo bash coletar-evidencias.sh | tee evidencias-$(hostname -s).txt
+> ```
 
 ---
 
